@@ -437,7 +437,7 @@ p1 <- study |>
     x = group, 
     y = score, 
     color = dose) |> 
-  add_boxplot() |> 
+  add_boxplot(show_outliers = FALSE) |> 
   add_data_points() |> 
   add_title(title = "p1")
 
@@ -454,7 +454,7 @@ p4 <- study |>
     x = treatment, 
     y = score, 
     color = treatment) |> 
-  add_boxplot() |> 
+  add_boxplot(show_outliers = FALSE) |> 
   add_data_points() |> 
   add_test_asterisks(hide_info = TRUE) |> 
   add_title(title = "p4: test asterisks")
@@ -493,7 +493,7 @@ p1 <- df |>
     x = group, 
     y = y, 
     color = group) |> 
-  add_boxplot() |> 
+  add_boxplot(show_outliers = FALSE) |> 
   add_data_points() |> 
   add_title(title = "p1")
 
@@ -546,7 +546,7 @@ p1 <- study |>
     x = group, 
     y = score, 
     color = dose) |> 
-  add_boxplot() |> 
+  add_boxplot(show_outliers = FALSE) |> 
   add_data_points_beeswarm(white_border = TRUE, alpha = 0.5) |> 
   add_title(title = "p1")
 

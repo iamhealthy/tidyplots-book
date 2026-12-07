@@ -1016,12 +1016,14 @@ df
 # Plot
 p1 <- df |> 
   tidyplot(x = group, y = y, color = group) |> 
-  add_boxplot() |> add_data_points(white_border = TRUE, size = 1.5) |> 
+  add_boxplot(show_outliers = FALSE) |> 
+  add_data_points(white_border = TRUE, size = 1.5) |> 
   add_title(title = "p1") |> add_test_pvalue(paired_by = batch, hide_info = TRUE)
 
 p2 <- df |> 
   tidyplot(x = group, y = y, color = group) |> 
-  add_boxplot(fill = "#000000", alpha = 0.2) |> add_title(title = "p2: no points")
+  add_boxplot(show_outliers = FALSE, fill = "#000000", alpha = 0.2) |> 
+  add_title(title = "p2: no points")
 
 p3 <- p2 |> 
   adjust_title(title = "p3: points with labels") |> 
@@ -1200,7 +1202,7 @@ studyx |>
 # Plot
 p1 <- studyx |> 
   tidyplot(x = treatmentx, y = score, color = treatment) |> 
-  add_boxplot() |> 
+  add_boxplot(show_outliers = FALSE) |> 
   add_data_points_beeswarm(white_border = TRUE) |> 
   add_title(title = "p1") |> 
   adjust_x_axis(breaks = c(1, 2, 4, 5), labels = c("A", "B", "A", "B"))

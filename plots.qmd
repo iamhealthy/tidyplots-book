@@ -168,7 +168,7 @@ p4 <- study |>
 p5 <- study |> 
   tidyplot(x = group, y = score, color = dose) |> 
   add_title(title = "p5") |> 
-  add_boxplot() |> 
+  add_boxplot(show_outliers = FALSE) |> 
   add_data_points_beeswarm(white_border = TRUE) |> 
   add_test_pvalue(hide_info = TRUE)
 
