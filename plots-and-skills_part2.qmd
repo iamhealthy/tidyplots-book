@@ -476,13 +476,13 @@ patchwork::wrap_plots(p1, p2, p3, p4, ncol = 2) |>
 library(tidyplots)
 
 y <- c(2.3, 4.5, 6.3, 3.4, 7.8, 6.7)
-df <- data.frame(
+df <- tibble::tibble(
   y = c(y, y + c(0.8, 0.75)),
   group = paste0("g", rep(c(1, 2), each = 6)),
   batch = paste0("b", c(1:6, 1:6)))
 
 # View df
-df |> tibble::tibble()
+df
 ```
 
 ```{r}

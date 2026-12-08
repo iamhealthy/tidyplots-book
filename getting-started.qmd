@@ -166,7 +166,7 @@ As stated in <https://tidyr.tidyverse.org/>, **tidy data** is data where:
 Using the tidy data `tidyplots` `study` dataset for a quick overview. 
 
 ```{r}
-tidyplots::study |> tibble::tibble()
+tidyplots::study
 ```
 
 ```{r}
