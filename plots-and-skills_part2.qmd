@@ -750,12 +750,12 @@ List the figures saved:
 #| message: false
 library(tidyplots)
 
-# View top 10 rows of the columns used
+# View top 5 rows of the columns used
 gene_expression |> 
   dplyr::select(
     group, expression, condition, 
     sample_type, is_immune_gene) |> 
-  dplyr::slice_head(n = 10)
+  dplyr::slice_head(n = 5)
 ```
 
 ```{r}
@@ -771,17 +771,21 @@ gene_expression |>
   save_plot(
     "images/multiple-pdf-by-piping-1.pdf", 
     view_plot = FALSE) |> 
+  add_title(title = "condition") |> 
   split_plot(
     by = condition, # one variable
     axis.titles = "margins") |> 
   save_plot(
     "images/multiple-pdf-by-piping-2.pdf", 
     view_plot = FALSE) |> 
+  adjust_title(title = "sample_type") |> 
   split_plot(
     by = sample_type) |> # one variable
   save_plot(
     "images/multiple-pdf-by-piping-3.pdf", 
     view_plot = FALSE) |> 
+  adjust_title(title = "is_immune_gene") |>
+  adjust_y_axis_title(title = "condition_expression") |> 
   split_plot(
     rows = condition, # two variables ('rows' and 'cols')
     cols = is_immune_gene,
