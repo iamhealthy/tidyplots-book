@@ -282,7 +282,8 @@ p3 <- p1 |>
     "#ffffff", 
     "#004488")) |> 
   adjust_title("p3: row z-score")
-# scale = "row" is expecially useful when you want to focus on the dynamics within rows, or within columns (scale = "column" at this moment).
+# scale = "row" is expecially useful when you want to focus on the dynamics within rows,
+# or within columns (scale = "column" at this moment).
 
 p4 <- p2 |> 
   sort_x_axis_levels(max_temperature) |>
