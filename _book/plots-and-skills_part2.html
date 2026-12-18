@@ -1065,7 +1065,7 @@ Note
 <span id="cb29-24"><a href="#cb29-24" aria-hidden="true" tabindex="-1"></a>p4 <span class="ot">&lt;-</span> p3 <span class="sc">|&gt;</span> </span>
 <span id="cb29-25"><a href="#cb29-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_title</span>(<span class="at">title =</span> <span class="st">"p4: comparisons above panel"</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">remove_clipping</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_theme_details</span>(</span>
+<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_theme_details</span>( <span class="co"># see the note below</span></span>
 <span id="cb29-28"><a href="#cb29-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> ggplot2<span class="sc">::</span><span class="fu">element_text</span>(</span>
 <span id="cb29-29"><a href="#cb29-29" aria-hidden="true" tabindex="-1"></a>      <span class="at">margin =</span> ggplot2<span class="sc">::</span><span class="fu">margin</span>(</span>
 <span id="cb29-30"><a href="#cb29-30" aria-hidden="true" tabindex="-1"></a>        <span class="at">b =</span> <span class="dv">10</span>, </span>
@@ -1076,6 +1076,19 @@ Note
 <p><img src="images/comparisons_above_panel.png" class="img-fluid figure-img" style="width:100.0%"></p>
 <figcaption>Push comparisons above panel.</figcaption>
 </figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The function <code>adjust_theme_details()</code> is a wrapper around <code>ggplot2::theme()</code>.</p>
+</div>
 </div>
 </section>
 <section id="add-ggplot2-extension-code-e.g.-dot-plot" class="level2" data-number="4.10">
@@ -1377,19 +1390,6 @@ Note
 <p><embed src="images/multiple-pdf-by-piping-4.pdf" class="img-fluid" style="width:100.0%"></p>
 <figcaption>The 4th PDF figure.</figcaption>
 </figure>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The function <code>adjust_theme_details()</code> is a wrapper around <code>ggplot2::theme()</code>.</p>
-</div>
 </div>
 </section>
 <section id="save-multiple-pdfs-at-once-by-split_plot-e.g.-violin-plot" class="level2" data-number="4.14">
