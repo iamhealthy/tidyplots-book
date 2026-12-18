@@ -435,6 +435,14 @@ patchwork::wrap_plots(p1, p2, p3, p4, p5, p6, ncol = 2) |>
 
 ![Remove plot elements.](images/remove-plot-elements.png){width=100% fig-align="center"}
 
+:::{.callout-note icon="true"}
+A fresh view point to bar/dot plot from John Pickering (at least for me, as of 2026-11-24):
+
+> If I were reviewing these I wouldn't accept them "as is." I would ask for all the bars to be removed. They are very deceptive as they suggest most of the actual data is below (indeed some of it way below) the top of the bar. Use violin or box plots or just the points if not many.
+
+<https://bsky.app/profile/kiwiskinz.bsky.social/post/3n2yywceyq22j>
+:::
+
 ## Highlight a subset of dataset (i.e. dot plot)
 
 ```{r}
