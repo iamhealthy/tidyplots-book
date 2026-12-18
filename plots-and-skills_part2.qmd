@@ -834,8 +834,9 @@ gene_expression |>
     y = expression, 
     color = group) |> 
   add_violin(trim = FALSE) |> 
-  add_data_points_beeswarm(white_border = TRUE) |>   
-  adjust_size(overall_width = 100, overall_height = 150) |> # see the note of next page
+  add_data_points_beeswarm(white_border = TRUE) |> 
+  add_title(title = "external_gene_name") |>  
+  adjust_size(overall_width = 100, overall_height = 150) |> # see the note below
   adjust_theme_details(
     strip.text.x.top = ggplot2::element_text(face = "italic"), # gene names in italic
     strip.background = ggplot2::element_rect(fill = "#dddddd")) |>
