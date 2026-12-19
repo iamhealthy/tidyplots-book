@@ -821,12 +821,11 @@ Note
 <span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">r_package =</span> <span class="fu">c</span>(</span>
 <span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"tidyplots"</span>, <span class="st">"scales"</span>, <span class="st">"ggplot2"</span>, <span class="st">"patchwork"</span>, <span class="st">"ggtext"</span>, </span>
 <span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ggridges"</span>, <span class="st">"see"</span>, <span class="st">"legendry"</span>, <span class="st">"gggenes"</span>, <span class="st">"purrr"</span>, </span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"readr"</span>, <span class="st">"readxl"</span>, <span class="st">"tibble"</span>, <span class="st">"dplyr"</span>, <span class="st">"rphylopic"</span>, </span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"fs"</span>, <span class="st">"magick"</span>, <span class="st">"ggplotify"</span>, <span class="st">"gt"</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">version =</span> purrr<span class="sc">::</span><span class="fu">map_chr</span>(</span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>      <span class="at">.x =</span> r_package, <span class="at">.f =</span> \(x) <span class="fu">as.character</span>(<span class="fu">packageVersion</span>(x))))</span>
-<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>os_version</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"readr"</span>, <span class="st">"readxl"</span>, <span class="st">"tibble"</span>, <span class="st">"dplyr"</span>, <span class="st">"forcats"</span>,</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"rphylopic"</span>, <span class="st">"fs"</span>, <span class="st">"magick"</span>, <span class="st">"ggplotify"</span>, <span class="st">"gt"</span>),</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">version =</span> purrr<span class="sc">::</span><span class="fu">map_chr</span>(</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">.x =</span> r_package, <span class="at">.f =</span> \(x) <span class="fu">as.character</span>(<span class="fu">packageVersion</span>(x))))</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>os_version</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Windows 10 x64"</code></pre>
 </div>
@@ -844,28 +843,29 @@ Note
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>r_packages_versions</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 19 × 2
+<pre><code># A tibble: 20 × 2
    r_package version   
    &lt;chr&gt;     &lt;chr&gt;     
  1 tidyplots 0.4.0.9000
  2 scales    1.4.0     
- 3 ggplot2   4.0.3     
+ 3 ggplot2   4.0.5     
  4 patchwork 1.3.2     
  5 ggtext    0.1.2     
  6 ggridges  0.5.7     
  7 see       0.13.0    
  8 legendry  0.3.0     
  9 gggenes   0.6.0     
-10 purrr     1.2.2     
+10 purrr     1.3.0     
 11 readr     2.2.0     
 12 readxl    1.4.5     
 13 tibble    3.3.1     
 14 dplyr     1.2.1     
-15 rphylopic 1.6.0     
-16 fs        2.1.0     
-17 magick    2.9.1     
-18 ggplotify 0.1.3     
-19 gt        1.4.0     </code></pre>
+15 forcats   1.0.1     
+16 rphylopic 1.6.0     
+17 fs        2.1.0     
+18 magick    2.9.1     
+19 ggplotify 0.1.3     
+20 gt        1.4.0     </code></pre>
 </div>
 </div>
 </section>
