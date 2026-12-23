@@ -951,7 +951,8 @@ p3_lower_segment <- p1 |>
   adjust_y_axis(limits = c(0, max(study_AB$score_modi) + 5)) |> 
   adjust_size(height = 15) |> 
   remove_y_axis_title() |> 
-  remove_title()
+  remove_title() |> 
+  remove_legend()
 
 study_CD <- study_modi |> 
   dplyr::filter(treatment %in% c("C", "D"))
