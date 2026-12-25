@@ -1,7 +1,7 @@
 library(tidyplots)
 
 cover_version <- "1.2.0.5"
-year_month <- "2026-11"
+year_month <- "2026-12"
 
 # The size of ISO B5: 176 mm * 250 mm 
 # https://en.wikipedia.org/wiki/International_standard_paper_sizes
