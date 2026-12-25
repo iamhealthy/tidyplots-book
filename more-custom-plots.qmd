@@ -533,17 +533,16 @@ p1 <- study_shape |>
 
 p2 <- p1 |> 
   adjust_title(title = "p2: axis levels") |> 
-  rename_x_axis_levels(new_names = c(
-    "A" = "Cont IgG", "B" = "rmIFNγR1\n-IgG",
-    "C" = "Cont IgG\n", "D" = "rmIFNγR1\n-IgG\n")) |> 
-  adjust_x_axis(rotate_labels = TRUE, title = "") |> 
+  adjust_x_axis(
+    rotate_labels = TRUE, title = "",
+    labels = rep(c("Cont IgG", "rmIFNγR1\n-IgG"), 2)) |> 
   adjust_y_axis(title = "$Log[10]*CFU$")
 
 p3 <- p2 |> 
   adjust_title(title = "p3: lines below x axis levels") |> 
-  add_annotation_line(x = c(0.6, 2.6), xend = c(2.4, 4.4), y = c(-26, -26),
-    yend = c(-26, -26), linewidth = 0.3) |> 
-  add(ggplot2::coord_cartesian(clip = "off", ylim = c(0, NA)))
+  add_annotation_line(x = c(0.6, 2.6), xend = c(2.4, 4.4), y = c(-23, -23),
+    yend = c(-23, -23), linewidth = 0.3) |> 
+  remove_clipping() |> adjust_y_axis(limits = c(-2, NA))
 
 p4 <- p3 |> 
   adjust_title(title = "p4: texts below x axis levels") |> 
