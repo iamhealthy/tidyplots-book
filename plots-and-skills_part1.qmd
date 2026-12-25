@@ -264,7 +264,7 @@ p4 <- p1 |>
   adjust_size(
     width = 8, 
     height = 8, 
-    unit = "cm")
+    units = "cm")
 ```
 
 ```{r}
@@ -1231,7 +1231,7 @@ study |>
 my_style <- function(x) {
   x |> 
   adjust_colors(new_colors = c("#bb5566", "#ddaa33")) |> 
-  adjust_size(width = 50, height = 30, unit = "mm") |> 
+  adjust_size(width = 50, height = 30, units = "mm") |> 
   adjust_title(fontsize = 10, color = "#004488")}
 
 # Plot
@@ -1290,7 +1290,7 @@ study |>
 my_style <- function(x) {
   x |> 
   adjust_colors(new_colors = c("#bb5566", "#ddaa33")) |> 
-  adjust_size(width = 50, height = 30, unit = "mm") |> 
+  adjust_size(width = 50, height = 30, units = "mm") |> 
   adjust_title(fontsize = 10, color = "#ddaa33")}
 
 # Plot

@@ -236,11 +236,11 @@ df |> dplyr::slice_head(n = 1)
 #| eval: false
 
 # The intended width of image in plot
-img_intend_width = 50 # unit: mm
+img_intend_width = 50 # units: mm
 # Tailor relative extra spaces of plot (0 (0%) - 1 (100%))
 top_extra = 0.12; right_extra = 0; bottom_extra = 0; left_extra = 0.16
 # The width and height of plot
-plot_width = img_intend_width * (1 + left_extra + right_extra) # unit: mm
+plot_width = img_intend_width * (1 + left_extra + right_extra) # units: mm
 plot_height = img_intend_width * (img_height/img_width) * (1 + top_extra + bottom_extra)
 
 # Plot
@@ -312,11 +312,11 @@ imgs_grob <- purrr::set_names(
   nm = paste0("img", 1:length(imgs)))
 
 # The intended width of combined image
-img_intend_width = 50 # unit: mm
+img_intend_width = 50 # units: mm
 # Tailor relative extra spaces of plot (0 (0%) - 1 (100%))
 top_extra = 0.1; right_extra = 0; bottom_extra = 0; left_extra = 0.1
 # The width and height of plot
-plot_width = img_intend_width * (1 + left_extra + right_extra) # unit: mm
+plot_width = img_intend_width * (1 + left_extra + right_extra) # units: mm
 plot_height = img_intend_width * (img_height/img_width) * (1 + top_extra + bottom_extra)
 
 # Set a data frame for plotting
@@ -525,7 +525,7 @@ p1 <- study_shape |>
   add_data_points_beeswarm(shape = study_shape$shape, size = 2.5, 
     color = study_shape$color, fill = study_shape$color, alpha = 0.5) |> 
   add_mean_dash(color = "#000000") |> 
-  add_test_pvalue(hide_info = TRUE, comparisons = list(c(1, 2), c(3, 4))) |> 
+  add_test_pvalue(hide_info = TRUE, comparisons = list(c("A", "B"), c("C", "D"))) |> 
   add_reference_lines(x = 2.5, linetype = "solid", color = "#dddddd") |> 
   add_annotation_line(x = c(0.5, 2.5), xend = c(2.5, 4.5), 
     y = c(10, 30), yend = c(10, 30), linetype = "dotted", color = "#bbbbbb") |> 
@@ -1031,7 +1031,7 @@ p3 <- p2 |>
   add_data_points(white_border = TRUE, size = 1.5) |> 
   add_data_labels_repel(label = batch) |> 
   add_line(group = batch, color = "#000000", linetype = "dotted") |> 
-  add_test_pvalue(paired_by = batch, hide_info = TRUE, bracket.nudge.y = 0.2)
+  add_test_pvalue(paired_by = batch, hide_info = TRUE)
 
 p4 <- p2 |> 
   adjust_title(title = "p4: different point colors (method 1)") |> 
@@ -1272,7 +1272,7 @@ p1 <- study |>
   add_mean_bar(alpha = 0.4) |>   
   add_data_points_beeswarm(white_border = TRUE) |> 
   add_sem_errorbar() |> 
-  add_test_asterisks(hide_info = TRUE, ref.group = "A", y.position = c(22, 60, 65)) |> 
+  add_test_asterisks(hide_info = TRUE, ref_group = "A") |> 
   add_title(title = "p1")
 
 p2 <- p1 |> 
@@ -1302,7 +1302,7 @@ p4 <- p3 |>
   remove_clipping() |> 
   add_annotation_text(
     text = c("Uninfected", "Infected"), 
-    x = c(1.5, 3.5), y = -10) |> # -10 is a tailored number
+    x = c(1.5, 3.5), y = -12) |> # -12 is a tailored number
   add_caption(caption = "mimic fig 2a of\nMicrobiol Spectr. 2026. PMID: 42474179")
 ```
 
@@ -1365,7 +1365,7 @@ p5 <- p4 |>
 
 p6 <- p4 |> 
   adjust_title(title = "p6: brackets removed") |> 
-  add_test_asterisks(hide_info = TRUE, remove.bracket = TRUE)
+  add_test_asterisks(hide_info = TRUE, tip_length = 0)
 ```
 
 ```{r}

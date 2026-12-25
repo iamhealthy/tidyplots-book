@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Tidyplots: publication-ready plots for scientific papers (e1.2.0)</title>
+<title>Tidyplots: publication-ready plots for scientific papers (e1.2.0.5)</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -22,6 +22,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 /* CSS for citations */
 div.csl-bib-body { }
@@ -53,7 +88,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./getting-started.html" rel="next">
-<link href="./tidyplots_cover_v1.2.0.png" rel="icon" type="image/png">
+<link href="./tidyplots_cover_v1.2.0.5.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -294,7 +329,7 @@ gtag('config', 'G-73R3962S0Z', { 'anonymize_ip': true});
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./"><code>Tidyplots</code>: publication-ready plots for scientific papers (e1.2.0)</a> 
+      <a href="./"><code>Tidyplots</code>: publication-ready plots for scientific papers (e1.2.0.5)</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/iamhealthy/tidyplots-book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
@@ -376,7 +411,7 @@ gtag('config', 'G-73R3962S0Z', { 'anonymize_ip': true});
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><code>Tidyplots</code>: publication-ready plots for scientific papers (e1.2.0)</h1>
+<h1 class="title"><code>Tidyplots</code>: publication-ready plots for scientific papers (e1.2.0.5)</h1>
 <p class="subtitle lead">A cookbook</p>
 </div>
 
@@ -396,7 +431,28 @@ gtag('config', 'G-73R3962S0Z', { 'anonymize_ip': true});
 
 
 <section id="welcome" class="level1 unnumbered">
-<h1 class="unnumbered">Welcome</h1><p><img src="tidyplots_cover_v1.2.0.png" title="`Tidyplots`: publication-ready plots for scientific papers (e1.2.0)" class="quarto-cover-image nolightbox img-fluid"></p>
+<h1 class="unnumbered">Welcome</h1><p><img src="tidyplots_cover_v1.2.0.5.png" title="`Tidyplots`: publication-ready plots for scientific papers (e1.2.0.5)" class="quarto-cover-image nolightbox img-fluid"></p>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Caution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>tidyplots</code> introduced breaking changes to statistical tests for the development version (on 2026-12-24).</p>
+<p>This cookbook was thus updated based on this version.</p>
+<p>You can reinstall <code>tidyplots</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install the development version from GitHub:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Install.packages("pak") # install pak if not already installed</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Install this specific commit</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"jbengler/tidyplots@41fc351"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
 <p>This is largely a curated compilation of code &amp; the corresponding plots, with some additional exploration by Kang Wu (<a href="https://iamhealthy.github.io/" class="uri">https://iamhealthy.github.io/</a>), based on the official resources by Jan Broder Engler (<a href="https://jbengler.de/" class="uri">https://jbengler.de/</a>).</p>
 <p>The official resources used for this compilation include:</p>
 <ul>
@@ -409,7 +465,7 @@ gtag('config', 'G-73R3962S0Z', { 'anonymize_ip': true});
 <p>For the PDF (or perhaps the physical) copy, code is primarily shown on the left-hand pages, with the corresponding plots displayed on the following right-hand pages to facilitate <strong>reference, comparison, or interpretation</strong>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="left_right_pattern_v1.1.5.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<p><img src="left_right_pattern_v1.2.5.png" class="img-fluid figure-img" style="width:100.0%"></p>
 <figcaption>A color scheme <span class="citation" data-cites="paul_tol_colors">(<a href="#ref-paul_tol_colors" role="doc-biblioref">Tol 2021</a>)</span> is used throughout the codebook to ensure strong color contrast, including in <strong>grayscale physical copies</strong>, while also remaining color-blind friendly (see <a href="getting-started.html#sec-high-contrast" class="quarto-xref"><span>High/medium-contrast qualitative color schemes</span></a>).</figcaption>
 </figure>
 </div>

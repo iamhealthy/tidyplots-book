@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>6&nbsp; Custom plotting – `Tidyplots`: publication-ready plots for scientific papers (e1.2.0)</title>
+<title>6&nbsp; Custom plotting – `Tidyplots`: publication-ready plots for scientific papers (e1.2.0.5)</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -89,7 +89,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="./">
 <link href="./appendix.html" rel="next">
 <link href="./more-plots.html" rel="prev">
-<link href="./tidyplots_cover_v1.2.0.png" rel="icon" type="image/png">
+<link href="./tidyplots_cover_v1.2.0.5.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -330,7 +330,7 @@ gtag('config', 'G-73R3962S0Z', { 'anonymize_ip': true});
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./"><code>Tidyplots</code>: publication-ready plots for scientific papers (e1.2.0)</a> 
+      <a href="./"><code>Tidyplots</code>: publication-ready plots for scientific papers (e1.2.0.5)</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/iamhealthy/tidyplots-book/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
@@ -664,11 +664,11 @@ Tip
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The intended width of image in plot</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>img_intend_width <span class="ot">=</span> <span class="dv">50</span> <span class="co"># unit: mm</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>img_intend_width <span class="ot">=</span> <span class="dv">50</span> <span class="co"># units: mm</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Tailor relative extra spaces of plot (0 (0%) - 1 (100%))</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>top_extra <span class="ot">=</span> <span class="fl">0.12</span>; right_extra <span class="ot">=</span> <span class="dv">0</span>; bottom_extra <span class="ot">=</span> <span class="dv">0</span>; left_extra <span class="ot">=</span> <span class="fl">0.16</span></span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co"># The width and height of plot</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>plot_width <span class="ot">=</span> img_intend_width <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> left_extra <span class="sc">+</span> right_extra) <span class="co"># unit: mm</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>plot_width <span class="ot">=</span> img_intend_width <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> left_extra <span class="sc">+</span> right_extra) <span class="co"># units: mm</span></span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>plot_height <span class="ot">=</span> img_intend_width <span class="sc">*</span> (img_height<span class="sc">/</span>img_width) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> top_extra <span class="sc">+</span> bottom_extra)</span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot</span></span>
@@ -743,11 +743,11 @@ Tip
 <span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">nm =</span> <span class="fu">paste0</span>(<span class="st">"img"</span>, <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(imgs)))</span>
 <span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="co"># The intended width of combined image</span></span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>img_intend_width <span class="ot">=</span> <span class="dv">50</span> <span class="co"># unit: mm</span></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>img_intend_width <span class="ot">=</span> <span class="dv">50</span> <span class="co"># units: mm</span></span>
 <span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Tailor relative extra spaces of plot (0 (0%) - 1 (100%))</span></span>
 <span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>top_extra <span class="ot">=</span> <span class="fl">0.1</span>; right_extra <span class="ot">=</span> <span class="dv">0</span>; bottom_extra <span class="ot">=</span> <span class="dv">0</span>; left_extra <span class="ot">=</span> <span class="fl">0.1</span></span>
 <span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a><span class="co"># The width and height of plot</span></span>
-<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>plot_width <span class="ot">=</span> img_intend_width <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> left_extra <span class="sc">+</span> right_extra) <span class="co"># unit: mm</span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>plot_width <span class="ot">=</span> img_intend_width <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> left_extra <span class="sc">+</span> right_extra) <span class="co"># units: mm</span></span>
 <span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>plot_height <span class="ot">=</span> img_intend_width <span class="sc">*</span> (img_height<span class="sc">/</span>img_width) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> top_extra <span class="sc">+</span> bottom_extra)</span>
 <span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Set a data frame for plotting</span></span>
@@ -992,7 +992,7 @@ Note
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_data_points_beeswarm</span>(<span class="at">shape =</span> study_shape<span class="sc">$</span>shape, <span class="at">size =</span> <span class="fl">2.5</span>, </span>
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> study_shape<span class="sc">$</span>color, <span class="at">fill =</span> study_shape<span class="sc">$</span>color, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_mean_dash</span>(<span class="at">color =</span> <span class="st">"#000000"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_test_pvalue</span>(<span class="at">hide_info =</span> <span class="cn">TRUE</span>, <span class="at">comparisons =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>))) <span class="sc">|&gt;</span> </span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_test_pvalue</span>(<span class="at">hide_info =</span> <span class="cn">TRUE</span>, <span class="at">comparisons =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>), <span class="fu">c</span>(<span class="st">"C"</span>, <span class="st">"D"</span>))) <span class="sc">|&gt;</span> </span>
 <span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_reference_lines</span>(<span class="at">x =</span> <span class="fl">2.5</span>, <span class="at">linetype =</span> <span class="st">"solid"</span>, <span class="at">color =</span> <span class="st">"#dddddd"</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_annotation_line</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">2.5</span>), <span class="at">xend =</span> <span class="fu">c</span>(<span class="fl">2.5</span>, <span class="fl">4.5</span>), </span>
 <span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">30</span>), <span class="at">yend =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">30</span>), <span class="at">linetype =</span> <span class="st">"dotted"</span>, <span class="at">color =</span> <span class="st">"#bbbbbb"</span>) <span class="sc">|&gt;</span> </span>
@@ -1566,7 +1566,7 @@ Note
 <span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_data_points</span>(<span class="at">white_border =</span> <span class="cn">TRUE</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_data_labels_repel</span>(<span class="at">label =</span> batch) <span class="sc">|&gt;</span> </span>
 <span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_line</span>(<span class="at">group =</span> batch, <span class="at">color =</span> <span class="st">"#000000"</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_test_pvalue</span>(<span class="at">paired_by =</span> batch, <span class="at">hide_info =</span> <span class="cn">TRUE</span>, <span class="at">bracket.nudge.y =</span> <span class="fl">0.2</span>)</span>
+<span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_test_pvalue</span>(<span class="at">paired_by =</span> batch, <span class="at">hide_info =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb47-19"><a href="#cb47-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb47-20"><a href="#cb47-20" aria-hidden="true" tabindex="-1"></a>p4 <span class="ot">&lt;-</span> p2 <span class="sc">|&gt;</span> </span>
 <span id="cb47-21"><a href="#cb47-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_title</span>(<span class="at">title =</span> <span class="st">"p4: different point colors (method 1)"</span>) <span class="sc">|&gt;</span> </span>
@@ -1837,7 +1837,7 @@ Note
 <span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_mean_bar</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">|&gt;</span>   </span>
 <span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_data_points_beeswarm</span>(<span class="at">white_border =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_sem_errorbar</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_test_asterisks</span>(<span class="at">hide_info =</span> <span class="cn">TRUE</span>, <span class="at">ref.group =</span> <span class="st">"A"</span>, <span class="at">y.position =</span> <span class="fu">c</span>(<span class="dv">22</span>, <span class="dv">60</span>, <span class="dv">65</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_test_asterisks</span>(<span class="at">hide_info =</span> <span class="cn">TRUE</span>, <span class="at">ref_group =</span> <span class="st">"A"</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_title</span>(<span class="at">title =</span> <span class="st">"p1"</span>)</span>
 <span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> p1 <span class="sc">|&gt;</span> </span>
@@ -1867,7 +1867,7 @@ Note
 <span id="cb59-34"><a href="#cb59-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">remove_clipping</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb59-35"><a href="#cb59-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_annotation_text</span>(</span>
 <span id="cb59-36"><a href="#cb59-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">text =</span> <span class="fu">c</span>(<span class="st">"Uninfected"</span>, <span class="st">"Infected"</span>), </span>
-<span id="cb59-37"><a href="#cb59-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">1.5</span>, <span class="fl">3.5</span>), <span class="at">y =</span> <span class="sc">-</span><span class="dv">10</span>) <span class="sc">|&gt;</span> <span class="co"># -10 is a tailored number</span></span>
+<span id="cb59-37"><a href="#cb59-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">c</span>(<span class="fl">1.5</span>, <span class="fl">3.5</span>), <span class="at">y =</span> <span class="sc">-</span><span class="dv">12</span>) <span class="sc">|&gt;</span> <span class="co"># -12 is a tailored number</span></span>
 <span id="cb59-38"><a href="#cb59-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_caption</span>(<span class="at">caption =</span> <span class="st">"mimic fig 2a of</span><span class="sc">\n</span><span class="st">Microbiol Spectr. 2026. PMID: 42474179"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
@@ -1938,7 +1938,7 @@ Note
 <span id="cb62-33"><a href="#cb62-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb62-34"><a href="#cb62-34" aria-hidden="true" tabindex="-1"></a>p6 <span class="ot">&lt;-</span> p4 <span class="sc">|&gt;</span> </span>
 <span id="cb62-35"><a href="#cb62-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_title</span>(<span class="at">title =</span> <span class="st">"p6: brackets removed"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb62-36"><a href="#cb62-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_test_asterisks</span>(<span class="at">hide_info =</span> <span class="cn">TRUE</span>, <span class="at">remove.bracket =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb62-36"><a href="#cb62-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_test_asterisks</span>(<span class="at">hide_info =</span> <span class="cn">TRUE</span>, <span class="at">tip_length =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">

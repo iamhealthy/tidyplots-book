@@ -203,13 +203,13 @@ df |> dplyr::slice_head(n = 1)
 ```{r}
 #| eval: false
 # The intended width of image
-img_intend_width = 100 # unit: mm
+img_intend_width = 100 # units: mm
 # Tailor relative extra spaces of plot
 top_extra = 0 # 0 (0%) - 1 (100%)
 right_extra = 0.2; bottom_extra = 0; left_extra = 0
 
 # The width and height of plot
-plot_width = img_intend_width * (1 + left_extra + right_extra) # unit: mm
+plot_width = img_intend_width * (1 + left_extra + right_extra) # units: mm
 plot_height = img_intend_width * (img_height/img_width) * (1 + top_extra + bottom_extra)
 
 # Plot
@@ -275,7 +275,7 @@ p1 <- study |>
   add_median_bar(alpha = 0.3) |> 
   add_data_points_beeswarm(white_border = TRUE) |> 
   add_sd_errorbar() |> 
-  add_test_asterisks(ref.group = "A", hide_info = TRUE)
+  add_test_asterisks(ref_group = "A", hide_info = TRUE)
 
 p2 <- p1
 ```
@@ -330,7 +330,7 @@ gene_expression |>
 p1 <- study |> 
   tidyplot(x = treatment, y = score, color = treatment) |> 
   add_violin() |> 
-  add_test_asterisks(ref.group = "A", hide_info = TRUE)
+  add_test_asterisks(ref_group = "A", hide_info = TRUE)
 
 p2 <- p1 |> 
   add_data_points_beeswarm(white_border = TRUE)

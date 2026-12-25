@@ -256,7 +256,7 @@ p1 <- study |>
     color = treatment) |> 
   add_mean_bar(alpha = 0.3) |> 
   add_sem_errorbar() |> 
-  add_data_points() |> 
+  add_data_points_beeswarm(white_border = TRUE) |> 
   add_title(title = "p1") |> 
   sort_x_axis_levels()
 
@@ -269,19 +269,21 @@ p3 <- p1 |>
   add_test_pvalue(hide_info = TRUE)
 
 p4 <- p1 |> 
-  adjust_title(title = "p4: test_pvalue at fixed y position") |> 
-  add_test_pvalue(hide_info = TRUE, y = 90)
+  adjust_title(title = "p4: test_pvalue at distant position") |> 
+  add_test_pvalue(
+    hide_info = TRUE, 
+    bracket_nudge = 0.5)
 
 p5 <- p1 |> 
   adjust_title(
     title = paste(
-      "p5: test_pvalue at fixed y position",
+      "p5: test_pvalue at distant position",
       "minimize overlap", sep = "\n")) |> 
-  add_test_pvalue(hide_info = TRUE, y = 90, step.increase = 0.3)
+  add_test_pvalue(hide_info = TRUE, bracket_nudge = 0.5, step_increase = 0.3)
 
 p6 <- p1 |> 
   adjust_title(title = "p6: to group A") |> 
-  add_test_pvalue(ref.group = "A", hide_info = TRUE)
+  add_test_pvalue(ref_group = "A", hide_info = TRUE)
 ```
 
 ```{r}
@@ -312,13 +314,13 @@ p1 <- study |>
   tidyplot(x = treatment, y = score, color = treatment) |> 
   add_mean_dash() |> 
   add_sem_errorbar() |> 
-  add_data_points() |> 
+  add_data_points_beeswarm(white_border = TRUE) |> 
   add_title(title = "p1")
 
 p2 <- p1 |> 
   adjust_title(title = "p2: selected comparisons") |> 
   add_test_pvalue(
-    comparisons = list(c(1, 3), c(2, 4)))
+    comparisons = list(c("A", "C"), c("B", "D")))
 
 p3 <- p1 |> 
   adjust_title(
@@ -328,22 +330,20 @@ p3 <- p1 |>
       "adjusted p", 
       sep = "\n")) |> 
   add_test_pvalue(
-    comparisons = list(c(1, 3), c(2, 4)), 
+    comparisons = list(c("A", "C"), c("B", "D")), 
     padding_top = 0.5,
-    p.adjust.method = "bonferroni")
+    p_adjust_method = "bonferroni")
 
 p4 <- p1 |> 
   adjust_title(
     title = paste(
       "p4: selected comparisons", 
-      "wilcox_test", 
-      "hide statistical info", 
+      "wilcox_test",  
       sep = "\n")) |> 
   add_test_pvalue(
-    comparisons = list(c(1, 3), c(2, 4)), 
+    comparisons = list(c("A", "C"), c("B", "D")), 
     method = "wilcox_test", 
-    label = "wilcox test: italic(p) = {p}",
-    hide_info = TRUE)
+    accuracy = 0.00001) # five decimal places
 ```
 
 ```{r}
@@ -361,13 +361,14 @@ patchwork::wrap_plots(p1, p2, p3, p4, ncol = 2) |>
 ```{r}
 library(tidyplots)
 
-# View top 5 rows of the columns used
-study |> dplyr::select(treatment, score) |> dplyr::slice_head(n = 5)
+# View top 2 rows of the columns used
+study |> dplyr::select(treatment, score) |> dplyr::slice_head(n = 2)
 
 # Pre-computed statistical test results.
 stat_df <- tibble::tibble(
   group1 = c("A"), group2 = c("B", "C", "D"),
   p = c(0.005, 0.003, 0.0001), p.adj = c(0.01, 0.006, 0.001),
+  p.adj_long = paste0("p.adj = ", p.adj),
   p.signif = c("**", "**", "***"), y.position = c(25, 55, 55))
 stat_df
 ```
@@ -379,7 +380,7 @@ p1 <- study |>
   tidyplot(x = treatment, y = score, color = treatment) |> 
   add_mean_dash() |> 
   add_sem_errorbar() |> 
-  add_data_points() |> 
+  add_data_points_beeswarm(white_border = TRUE) |> 
   add_title(title = "p1")
 
 p2 <- p1 |> 
@@ -392,16 +393,16 @@ p3 <- p1 |>
 
 p4 <- p1 |> 
   adjust_title(title = "p4: specify 'p.adj'") |> 
-  add_test_pvalue_manual(data = stat_df, label = "p.adj = {p.adj}")
+  add_test_pvalue_manual(data = stat_df, label = "p.adj_long")
 
 stat_df_sub <- stat_df |> dplyr::slice_head(n = 1)
 p5 <- p1 |> 
   adjust_title(title = "p5: 1st pre-computed p values") |> 
-  add_test_pvalue_manual(data = stat_df_sub)
+  add_test_pvalue_manual(data = stat_df_sub, label = "p")
 
 p6 <- p1 |> 
   adjust_title(title = "p6: all pre-computed asterisks") |> 
-  add_test_asterisks_manual(data = stat_df)
+  add_test_asterisks_manual(data = stat_df, label = "p.signif")
 ```
 
 ```{r}
@@ -413,10 +414,6 @@ patchwork::wrap_plots(p1, p2, p3, p4, p5, p6, ncol = 2) |>
 ```
 
 ![Add pre-computed group comparisons.](images/add_test_mannually.png){width="100%" fig-align="center"}
-
-:::{.callout-note icon="true"}
-`add_test_pvalue_manual()` and `add_test_asterisks_manual()` expect a discrete variable on the x-axis and a continuous variable on the y-axis. To produce horizontal plots, use `flip_plot()`.
-:::
 
 ## Compare groups (e.g. boxplot)
 
@@ -438,7 +435,7 @@ p1 <- study |>
     y = score, 
     color = dose) |> 
   add_boxplot(show_outliers = FALSE) |> 
-  add_data_points() |> 
+  add_data_points_beeswarm(white_border = TRUE) |> 
   add_title(title = "p1")
 
 p2 <- p1 |> 
@@ -455,7 +452,7 @@ p4 <- study |>
     y = score, 
     color = treatment) |> 
   add_boxplot(show_outliers = FALSE) |> 
-  add_data_points() |> 
+  add_data_points_beeswarm(white_border = TRUE) |> 
   add_test_asterisks(hide_info = TRUE) |> 
   add_title(title = "p4: test asterisks")
 ```
@@ -501,14 +498,14 @@ p2 <- p1 |>
   remove_legend() |> 
   adjust_title(title = "p2: p value") |> 
   add_test_pvalue() |> 
-  add_test_asterisks(bracket.nudge.y = 0.25, hide.ns = FALSE, 
+  add_test_asterisks(bracket_nudge = 0.25, hide_ns = FALSE, 
     hide_info = TRUE, vjust = -0.3)
 
 p3 <- p1 |> 
   remove_legend() |> 
   adjust_title(title = "p3: paired p value") |> 
   add_test_pvalue(paired_by = batch, hide_info = TRUE) |> 
-  add_test_asterisks(paired_by = batch, bracket.nudge.y = 0.25, hide_info = TRUE)
+  add_test_asterisks(paired_by = batch, bracket_nudge = 0.25, hide_info = TRUE)
 
 p4 <- p1 |> 
   remove_legend() |> 
@@ -1348,7 +1345,7 @@ patchwork::wrap_plots(p1, p2, ncol = 1) |>
 
 ![Rasterize data points selectively.](images/rasterize-data-points_size.png){width=90% fig-align="center"}
 
-## Bracket position and its tip length (e.g. bar plot)
+## Bracket position and bracket/label color (e.g. bar plot)
 
 ```{r}
 library(tidyplots)
@@ -1363,7 +1360,10 @@ study |>
 #| eval: false
 # Plot
 p1 <- study |> 
-  tidyplot(x = group, y = score, color = dose) |> 
+  tidyplot(
+    x = group, 
+    y = score, 
+    color = dose) |> 
   add_mean_bar(alpha = 0.4) |> 
   add_data_points_beeswarm(white_border = TRUE) |> 
   add_sd_errorbar(color = "#000000") |> 
@@ -1373,25 +1373,20 @@ p2 <- p1 |>
   adjust_title(title = "p2: comparison") |> 
   add_test_asterisks(hide_info = TRUE)
 
-study_placebo <- study |> dplyr::filter(group == "placebo")
-study_treatment <- study |> dplyr::filter(group == "treatment")
-
 p3 <- p1 |> 
   adjust_title(title = "p3: tailored bracket positon") |> 
   add_test_asterisks(
     hide_info = TRUE,
-    y.position = c(
-      max(study_placebo$score) + 7, # 7 is a tailored number
-      max(study_treatment$score) + 7))
+    bracket_nudge = c( # tailored fraction of data range
+      -0.65, 
+      0.1))
 
 p4 <- p1 |> 
-  adjust_title(title = "p4: tailored tip length") |> 
+  adjust_title(title = "p4: bracket/label color") |> 
   add_test_asterisks(
     hide_info = TRUE,
-    y.position = c(
-      max(study_placebo$score) + 7, 
-      max(study_treatment$score) + 7),
-    tip.length = c(0.2, 0.03, 0.03, 0.6)) # tailored fraction of tip length
+    bracket_nudge = c(-0.65, 0.1),
+    color = "#bb5566") # tailored fraction of tip length
 ```
 
 ```{r}

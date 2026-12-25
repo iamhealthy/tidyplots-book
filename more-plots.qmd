@@ -90,12 +90,12 @@ p4 <- p1 |>
 
 p5 <- p2 |> 
   adjust_title(title = "p5: compare to 'A'") |> 
-  add_test_asterisks(ref.group = "A", hide_info = TRUE)
+  add_test_asterisks(ref_group = "A", hide_info = TRUE)
 
 p6 <- p3 |> 
   adjust_title(title = "p6: compare to 'A'") |> 
-  add_test_pvalue(ref.group = "A", padding_top = 0.2, 
-    bracket.nudge.y = 0.3, step.increase = 0.2, hide_info = TRUE)
+  add_test_pvalue(ref_group = "A", padding_top = 0.1, 
+    bracket_nudge = 0.3, step_increase = 0.3, hide_info = TRUE)
 ```
 
 ```{r}
@@ -919,21 +919,19 @@ p4 <- p2 |>
   adjust_title(title = "p4: remove brackets\nenlarge asterisks") |> 
   add_test_asterisks(
     hide_info = TRUE,
-    label.size = 15/ggplot2::.pt,
-    remove.bracket = TRUE)
-
-df_day2 <- df |> dplyr::filter(days == 2)
-df_day4 <- df |> dplyr::filter(days == 4)
+    fontsize = 15,
+    tip_length = 0)
 
 p5 <- p2 |> 
   add_title(title = "p5: adjust asterisk position") |> 
   add_test_asterisks(
     hide_info = TRUE,
-    label.size = 15/ggplot2::.pt,
-    remove.bracket = TRUE,
-    y.position = c(
-      max(df_day2$values) + 2, # 2 is a tailored number
-      max(df_day4$values) + 2))
+    fontsize = 15,
+    tip_length = 0,
+    bracket_nudge = c( # tailored fraction of data range
+      0, # correspond to day 1
+      -0.7, # correspond to day 2
+      0.1)) # correspond to day 4
 ```
 
 ```{r}
