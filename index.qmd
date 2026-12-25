@@ -1,7 +1,7 @@
 # Welcome {.unnumbered}
 
 :::{.callout-caution icon="true"}
-`tidyplots` introduced breaking changes to statistical tests for the development version (on 2026-12-24).
+`tidyplots` introduced [breaking changes](https://github.com/jbengler/tidyplots/blob/master/NEWS.md) to statistical tests for the development version (on 2026-12-24).
 
 This cookbook was thus updated based on this version.
 
