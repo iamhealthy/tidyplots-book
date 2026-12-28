@@ -84,7 +84,7 @@ p1 <- study |>
     color = treatment)
 
 p2 <- p1 |> 
-  add_mean_bar() |>
+  add_mean_bar(radius = 1) |>
   add_title(title = "p2: add bars and title")
 
 p3 <- p2 |> 
@@ -142,7 +142,7 @@ p1 <- study |>
 
 p2 <- study |> 
   tidyplot(x = treatment, y = score, color = treatment) |> 
-  add_median_bar() |> add_title(title = "p2: median bar")
+  add_median_bar(radius = 1) |> add_title(title = "p2: median bar")
 
 p3 <- study |> 
   tidyplot(x = treatment, y = score) |> 
@@ -153,8 +153,8 @@ p4 <- p3 |>
   add_data_points_beeswarm(white_border = TRUE, size = 2)
 
 p5 <- p4 |> 
-  adjust_title(title = paste("p5: mean bar", "points", "line", sep = "\n")) |> 
-  add_mean_line()
+  adjust_title(title = paste("p5: mean bar", "points", "line/area", sep = "\n")) |> 
+  add_mean_line() |> add_mean_area(gradient_alpha = 0.6)
 
 p6 <- p5 |> 
   adjust_title(title = paste(
