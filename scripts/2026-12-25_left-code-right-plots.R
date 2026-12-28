@@ -1,5 +1,7 @@
 library(tidyplots)
 
+cover_version <- "1.2.0.5"
+
 # set a df
 df <- tibble::tibble(
   x = seq(0, 176 * 2, length.out = 100),
@@ -112,5 +114,5 @@ df |>
   remove_x_axis() |> 
   remove_y_axis() |> 
   save_plot(
-    filename = "left_right_pattern_v1.2.5.png",
+    filename = stringr::str_glue("left_right_pattern_{cover_version}.png"),
     padding = 0)
