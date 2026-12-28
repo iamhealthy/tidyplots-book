@@ -854,7 +854,7 @@ Tip
 <span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">vjust =</span> <span class="fl">1.5</span>, <span class="co"># should be tailored</span></span>
 <span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="fl">1.5</span>, <span class="co"># should be tailored</span></span>
 <span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">fontsize =</span> <span class="fl">5.8</span>) <span class="sc">|&gt;</span> <span class="co"># should be tailored</span></span>
-<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add</span>(ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">clip =</span> <span class="st">"off"</span>)) <span class="co"># ensure text could be visualized outside panel.</span></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">remove_clipping</span>() <span class="co"># ensure text could be visualized outside panel.</span></span>
 <span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Another way to p3</span></span>
 <span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>axis_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"+</span><span class="sc">\n</span><span class="st">+</span><span class="sc">\n</span><span class="st">+"</span>, <span class="st">"+</span><span class="sc">\n</span><span class="st">+</span><span class="sc">\n</span><span class="st">-"</span>, <span class="st">"+</span><span class="sc">\n</span><span class="st">-</span><span class="sc">\n</span><span class="st">+"</span>, <span class="st">"-</span><span class="sc">\n</span><span class="st">+</span><span class="sc">\n</span><span class="st">+"</span>)</span>
@@ -866,7 +866,7 @@ Tip
 <span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">text =</span> <span class="st">"condition x</span><span class="sc">\n</span><span class="st">condition y</span><span class="sc">\n</span><span class="st">condition z"</span>,</span>
 <span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="dv">1</span>, <span class="at">y =</span> <span class="dv">0</span>,</span>
 <span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">vjust =</span> <span class="fl">1.5</span>, <span class="at">hjust =</span> <span class="fl">1.5</span>, <span class="at">fontsize =</span> <span class="fl">5.8</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add</span>(ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">clip =</span> <span class="st">"off"</span>)) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">remove_clipping</span>() </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">

@@ -414,7 +414,7 @@ p3 <- p2 |>
     vjust = 1.5, # should be tailored
     hjust = 1.5, # should be tailored
     fontsize = 5.8) |> # should be tailored
-  add(ggplot2::coord_cartesian(clip = "off")) # ensure text could be visualized outside panel.
+  remove_clipping() # ensure text could be visualized outside panel.
 
 # Another way to p3
 axis_labels <- c("+\n+\n+", "+\n+\n-", "+\n-\n+", "-\n+\n+")
@@ -426,7 +426,7 @@ p4 <- p1 |>
     text = "condition x\ncondition y\ncondition z",
     x = 1, y = 0,
     vjust = 1.5, hjust = 1.5, fontsize = 5.8) |> 
-  add(ggplot2::coord_cartesian(clip = "off")) 
+  remove_clipping() 
 ```
 
 ```{r}
