@@ -1377,16 +1377,14 @@ p3 <- p1 |>
   adjust_title(title = "p3: tailored bracket positon") |> 
   add_test_asterisks(
     hide_info = TRUE,
-    bracket_nudge = c( # tailored fraction of data range
-      -0.65, 
-      0.1))
+    bracket_nudge = c(-0.65, 0.1)) # tailored fractions of data range
 
 p4 <- p1 |> 
   adjust_title(title = "p4: bracket/label color") |> 
   add_test_asterisks(
     hide_info = TRUE,
-    bracket_nudge = c(-0.65, 0.1),
-    color = "#bb5566") # tailored fraction of tip length
+    bracket_nudge = c(-0.65, 0.1), # tailored fractions of tip length
+    color = "#bb5566")
 ```
 
 ```{r}
